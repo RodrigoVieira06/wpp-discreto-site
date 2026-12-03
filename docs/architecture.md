@@ -17,3 +17,7 @@ Astro prerenders the landing page to static HTML. TypeScript handles the site ap
 | tests | Jest behavior tests |
 
 Only the website theme is persisted locally, under wpp-site-theme. Storage errors fall back to an in-memory selection. The carousel uses local product captures and never contacts WhatsApp or saves conversation names. The download action opens the verified Chrome Web Store listing, not a fabricated installation flow.
+
+## Search metadata
+
+The shared Page layout renders canonical and social metadata and JSON-LD in static HTML. astro.config.ts supplies the known public production origin with a PUBLIC_SITE_URL override. Static robots.txt and sitemap.xml routes use the same origin. Preview builds are marked noindex. Tests inspect built HTML and crawler files, including a separate preview build with a custom origin. Search Console ownership and indexing requests remain account-level operations.
